@@ -1,0 +1,24 @@
+[package]
+name = "session_auth"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+#for webserver
+actix-web = "4.13.0"
+
+#to implement the session auth and will store in redis database
+actix-session = {version = "^0.11.0", features = ["redis-session"]}
+actix-identity = "^0.9.0"
+
+#to hash pashword
+argon2 = "^0.5.3"
+
+#to serialize json data
+serde = {version="1.0.228", features = ["derive"]}
+serde_json = "1.0.149"
+
+#for database connectivity and communication 
+sqlx = {version = "0.8.6", features = ["sqlite", "runtime-tokio", "tls-native-tls"]}
+
+
